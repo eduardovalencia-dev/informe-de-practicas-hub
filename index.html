@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub Regulatorio — proyecto de prácticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p50:#eafafa; --p100:#cff2f1; --p600:#30aba9; --p700:#299e9c; --p900:#1a7e7f;
+  --green:#00d6bc; --navy:#18283f; --ink:#0f172a; --txt:#1e293b; --muted:#64748b;
+  --line:#e2e8f0; --paper:#f8fafc; --white:#fff;
+  --ok:#15803d; --okb:#dcfce7; --warn:#b45309; --warnb:#fef3c7;
+  --stop:#be123c; --stopb:#ffe4e6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.55 Inter,system-ui,sans-serif;
+  letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+a{color:var(--p900);text-decoration-thickness:1px;text-underline-offset:3px}
+.top{background:var(--navy);color:#fff}
+.top .wrap{padding:28px 24px 32px}
+.logo{height:28px;width:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1)}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+  font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9fb0c3;margin:0 0 14px}
+.kicker b{color:var(--green);font-weight:600}
+h1{margin:0 0 12px;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-.03em;max-width:20ch}
+.lead{margin:0;max-width:66ch;color:#d5dee8;font-size:17px;line-height:1.5}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:12px;color:#c9d4e0}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;max-width:1100px;margin:0 auto;padding:28px 24px 80px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:24px;padding-right:24px}
+nav{position:sticky;top:18px;align-self:start}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35;padding:7px 0 7px 12px;border-left:2px solid var(--line)}
+nav a:hover{color:var(--ink)}
+main h2{margin:0 0 10px;font-size:22px;letter-spacing:-.02em;font-weight:600}
+main h3{margin:22px 0 6px;font-size:16px;font-weight:600}
+main section{padding:8px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+main section:last-child{border-bottom:0}
+p{margin:0 0 12px}
+.sub{color:var(--txt);max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:16px 0 8px}
+.kpi{background:#fff;padding:14px 14px 12px}
+.kpi b{display:block;font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-weight:600}
+.kpi span{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.35}
+.tabla{display:block;width:0;min-width:100%;overflow-x:auto;margin:12px 0 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;line-height:1.45;margin:0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--paper);font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.fase{display:grid;grid-template-columns:108px minmax(0,1fr);gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}
+.num{font-weight:600;color:var(--p900);font-size:13px}
+.fase h3{margin:0 0 4px}
+.cuando{color:var(--muted);font-size:13px;margin:0 0 8px}
+ul.limpio{margin:8px 0 0;padding-left:18px}
+ul.limpio li{margin:0 0 6px}
+.nota{font-size:13px;color:var(--muted);max-width:70ch}
+.dibujo{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.dibujo img{display:block;width:100%;height:auto;min-width:720px}
+.dibujo figcaption,figure{margin:0}
+.pie-dibujo{font-size:13px;color:var(--muted);margin:0 0 18px}
+.escalera{display:grid;gap:8px;margin:12px 0}
+.peldano{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.peldano b{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--p100);color:var(--p900);font-size:14px}
+.peldano.fin{background:var(--okb);border-color:#bbf7d0}
+.peldano.fin b{background:#15803d;color:#fff}
+.peldano.stop{background:var(--stopb);border-color:#fecdd3}
+.peldano.stop b{background:var(--stop);color:#fff}
+footer{color:var(--muted);font-size:13px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;display:flex;flex-wrap:wrap;gap:4px 12px}
+  nav a{border-left:0;padding:4px 0}
+  .kpis,.fase{grid-template-columns:1fr}
+  h1{font-size:28px}
+}
+@media print{
+  nav{display:none}
+  .layout{display:block;padding:0}
+  .top{break-after:avoid}
+  .dibujo img{min-width:0}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img class="logo" src="diagramas/logo-alegra.svg" alt="Alegra">
+    <p class="kicker"><b>Proyecto de prácticas</b> Product Regulation · Alegra</p>
+    <h1>Hub Regulatorio</h1>
+    <p class="lead">El sistema de agentes que vigila la norma en los ocho países donde opera Alegra, la lee, decide si le aplica y deja el trabajo listo para el equipo que corresponde. Este informe recoge lo construido en el repositorio, cómo se llegó ahí y los problemas que de verdad costaron tiempo.</p>
+    <div class="meta">
+      <span class="pill">Eduardo Valencia Abad</span>
+      <span class="pill">Product Regulation Analyst</span>
+      <span class="pill">16 de septiembre – 1 de diciembre de 2026</span>
+      <span class="pill">Repositorio privado Alegra-Team/Hub-Regulatorio-Alegra</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav>
+  <a href="#que-es">Qué es</a>
+  <a href="#problema">El problema</a>
+  <a href="#como">Cómo está hecho</a>
+  <a href="#pasos">Cómo se construyó</a>
+  <a href="#duros">Problemas duros</a>
+  <a href="#hoy">Dónde está hoy</a>
+  <a href="#diagramas">Diagramas</a>
+  <a href="#fuentes">De dónde sale</a>
+</nav>
+<main>
+
+<section id="que-es">
+  <h2>Qué es</h2>
+  <p class="sub">Alegra es un software de gestión financiera para MiPymes. Opera en ocho países, que adentro se llaman versiones: Colombia, México, República Dominicana, Costa Rica, Perú, España, Argentina y Panamá. Cada autoridad publica normas, formularios y cambios técnicos que pueden obligar al producto, a compliance o al contenido.</p>
+  <p class="sub">El Hub Regulatorio es el sistema propio que hace ese seguimiento. Detecta el cambio en fuentes públicas, lee el documento, cita el texto, decide si aplica a Alegra, a qué equipo y con qué urgencia, redacta el análisis y deja la tarea. La decisión de diseño, del 15 de septiembre de 2026, es que ninguna persona apruebe alerta por alerta. La confianza se sostiene con citas comprobadas contra el texto, un árbitro de confianza y un auditor que revisa cada traspaso.</p>
+  <div class="kpis">
+    <div class="kpi"><b>8</b><span>versiones vigiladas</span></div>
+    <div class="kpi"><b>577</b><span>commits en main, del 16-09 al 1-12</span></div>
+    <div class="kpi"><b>94.935</b><span>líneas de Python en el código, medidas el 1-12</span></div>
+    <div class="kpi"><b>270</b><span>archivos de prueba, 50.133 líneas</span></div>
+  </div>
+  <p class="nota">Las líneas cuentan el árbol del 1 de diciembre de 2026, comentarios incluidos. No son una meta. El repositorio es privado y vive en la organización Alegra-Team, no en el código de producto.</p>
+</section>
+
+<section id="problema">
+  <h2>El problema que resuelve</h2>
+  <p class="sub">El equipo de Product Regulation gastaba el tiempo persiguiendo portales de autoridades. El objetivo del Hub es devolver ese tiempo al análisis de impacto, a la relación con producto y a lo que todavía no se ha publicado.</p>
+  <p class="sub">Antes había piezas sueltas: un script semanal de los viernes, un Linear Architect que crea tareas desde Google Chat, NotebookLM por país y un harness de versiones. El Hub no se integra con ellas. Estudia lo que hacían bien y lo reconstruye dentro de un solo flujo, con el mismo contrato de salida para las ocho versiones.</p>
+  <p class="sub">Hay tres destinos distintos, y no se mezclan. Product Regulation (equipo de Andrés Torres), Compliance y Contenido. El país no decide el equipo: lo decide el dominio del cambio. Si no hay una persona identificada para esa versión, la tarea cae en la bandeja de entrada del equipo, no se pierde y no se inventa un destinatario.</p>
+</section>
+
+<section id="como">
+  <h2>Cómo está hecho</h2>
+  <p class="sub">El diseño de partida son 22 agentes en ocho capas, más piezas de ejecución que no son un agente del roster: el Orquestador, el programador, el Resolutor de Acceso y el Vigía del Hub. Desde el 20 de octubre de 2026 el equipo decidió que el Hub también responde preguntas, y entraron el Extractor, el Clasificador de normas, el Planificador de Lectura y el Agente de Consulta.</p>
+  <h3>Tres flujos, un repositorio</h3>
+  <p class="sub">Los tres flujos comparten las normas ya leídas.</p>
+  <ul class="limpio">
+    <li><b>Ingesta.</b> Captura documentos de fuentes oficiales y los guarda. No gasta modelo. Corre a las 02:45 para las ocho versiones.</li>
+    <li><b>Detección.</b> Lee a fondo, decide y deja la tarea y la página. El núcleo (Colombia, México, República Dominicana y Costa Rica) corre a las 06:00. El resto (España, Panamá, Perú y Argentina) corre a las 13:00. A las 17:00 hay una segunda pasada de las ocho.</li>
+    <li><b>Consulta.</b> Responde una pregunta con lo que el Hub ya tiene, con cita o diciendo que no consta. Desde el 28 de octubre es el tema principal del proyecto: vale por las preguntas que nadie ensayó antes.</li>
+  </ul>
+  <h3>Reglas que no se negocian</h3>
+  <ul class="limpio">
+    <li>Una cita que no está en el texto no cuenta. El modelo propone; el código compara.</li>
+    <li>Un «no aplica» no se borra. Queda descartado, con la razón, por si Alegra entra después a ese segmento.</li>
+    <li>No se esquiva un bloqueo anti-bot. Si la fuente responde 403 o un CAPTCHA, se registra y se deja una entrada manual. No se finge un navegador.</li>
+    <li>Nada se da por hecho sin una medida del propio Hub. Sin dato no es verde.</li>
+    <li>El techo del modelo es de USD 200 al mes desde el 23 de noviembre de 2026 (antes era menor de USD 50). Hay un tope diario de 10,5 millones de tokens. El techo no se sube: se gasta menos por lectura.</li>
+    <li>Linear y la wiki siguen en borrador. El Hub redacta la tarea y la página, y no publica ninguna de las dos hasta una decisión expresa.</li>
+  </ul>
+  <h3>Dónde corre</h3>
+  <p class="sub">Python 3.13. El modelo se llama solo a través del Gateway de Alegra (LiteLLM), nunca a un proveedor directo. Los datos viven en PostgreSQL. Desde noviembre el proceso corre en un servidor (Coolify, en la máquina agentes-autoservicio), no en el computador de quien lo construye. Un programador interno dispara cada tarea a su hora. Un vigía fuera del Hub, en GitHub Actions, avisa si el latido se corta.</p>
+</section>
+
+<section id="pasos">
+  <h2>Cómo se ha ido construyendo</h2>
+  <p class="sub">El diseño se cerró a mediados de septiembre. El primer commit del repositorio es del 16 de septiembre de 2026: el estado del proyecto antes del sprint 1. A partir de ahí la construcción va por entregas, no esperando a tener las ocho versiones terminadas.</p>
+
+  <div class="fase">
+    <div class="num">MVP 1</div>
+    <div>
+      <h3>Fuentes y lectura</h3>
+      <p class="cuando">Sprints 1 a 3 · desde el 16 de septiembre</p>
+      <p>Colombia sobre su catálogo completo. Curador y vigilante de fuentes, captación, lectura con cita literal y el analista de qué norma modifica a cuál. El contrato de salida es el mismo para las ocho versiones; lo que cambia es el catálogo, no el formato.</p>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="num">MVP 2</div>
+    <div>
+      <h3>Decisión autónoma</h3>
+      <p class="cuando">Sprints 4 a 6</p>
+      <p>Se cierra el hueco entre clasificar y enrutar. Entran aplicabilidad, clasificador, traductor de impacto técnico, estimador, enrutador y el árbitro de confianza. El traductor no lleva un mapa país-equipo cableado: en Alegra ese mapa no existe, y se resuelve por el dominio del cambio.</p>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="num">MVP 3</div>
+    <div>
+      <h3>La tarea llega sola</h3>
+      <p class="cuando">Sprints 7 a 9 · el auditor se adelanta el 21 de septiembre</p>
+      <p>El auditor continuo se construye antes de crear más agentes, porque los dos MVP anteriores se habían cerrado con pruebas de cada agente y sin un auditor corriendo de verdad. Después entran el redactor del análisis y el asignador en Linear.</p>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="num">MVP 4.5</div>
+    <div>
+      <h3>Que corra sin nadie delante</h3>
+      <p class="cuando">Sprints 12 a 14 · insertado el 21 de septiembre, reescrito el 23</p>
+      <p>Juan Daniel Burgos, desarrollador de Alegra, señaló en una demo que los agentes no estaban conectados: hacía falta quien los ejecutara sin una instrucción. Se migró el modelo a LiteLLM, se construyó el Orquestador y un programador. El 23 de septiembre la instrucción fue que el modelo no se disparara a mano. El sprint 14 pasa a punto de entrada único, aviso por Chat, Postgres, programador en una máquina siempre encendida y un resolutor de acceso a fuentes.</p>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="num">MVP 4</div>
+    <div>
+      <h3>Las ocho versiones</h3>
+      <p class="cuando">Sprints 10, 11 y 15, partidos por la orquestación</p>
+      <p>Se replican República Dominicana, México, Costa Rica, Perú, España, Panamá y Argentina sobre el mismo contrato. Donde el agente genérico no entra de verdad, se construye el camino de esa versión y se dice qué fuentes no se leyeron. No se simula una respuesta que no llegó.</p>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="num">Consulta</div>
+    <div>
+      <h3>El Hub también responde</h3>
+      <p class="cuando">Decisión del equipo, 20 de octubre · tema principal desde el 28</p>
+      <p>Además de detectar, el Hub acepta una pregunta libre. No tiene que tener todas las normas guardadas, pero sí poder consultarlas. Las preguntas de prueba las hace quien usa el agente, no quien lo construye. El 28 de octubre se fija la hoja de evacuación: una versión a la vez, en el orden Colombia, República Dominicana, España, Panamá, Perú, Argentina, México y Costa Rica, y cada tarea se marca solo con evidencia.</p>
+    </div>
+  </div>
+  <div class="fase">
+    <div class="num">Nube</div>
+    <div>
+      <h3>Sale del computador</h3>
+      <p class="cuando">Noviembre de 2026</p>
+      <p>El programador pasó de launchd en el portátil a Coolify. La consulta quedó como servicio aparte. La wiki recibe una página por norma, en borrador. El 23 de noviembre el techo del modelo pasa a USD 200 para la operación diaria y la cola de lectura. El 1 de diciembre la lectura de cada versión corre en su propio proceso, para que una caída de Colombia no deje sin leer al resto, y el aviso de Chat distingue por qué se cortó una corrida.</p>
+    </div>
+  </div>
+
+  <h3>El repositorio, por mes</h3>
+  <div class="tabla">
+    <table>
+      <thead><tr><th>Mes</th><th>Commits en main</th><th>De qué fue el mes</th></tr></thead>
+      <tbody>
+        <tr><td>Septiembre 2026</td><td>159</td><td>Contratos, Colombia, decisión, auditor, orquestador y la orden de que el Hub corra solo.</td></tr>
+        <tr><td>Octubre 2026</td><td>313</td><td>El resto de versiones, el presupuesto del modelo, la consulta que vuelve al Hub y la hoja de evacuación.</td></tr>
+        <tr><td>Noviembre 2026</td><td>99</td><td>Mudanza a Coolify, páginas en la wiki, consulta en producción y el techo de USD 200.</td></tr>
+        <tr><td>Diciembre 2026, al día 1</td><td>6</td><td>Lectura aislada por versión y el aviso que dice la causa real de una corrida cortada. El último commit de este informe es <code>b994ba5</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="duros">
+  <h2>Los problemas más duros</h2>
+  <p class="sub">Están sacados de la hoja de evacuación, del estado del proyecto y de las corridas. Cada uno se quedó escrito para no repetirlo.</p>
+
+  <h3>Vigilar la portada no alcanza</h3>
+  <p class="sub">El 80 % de un catálogo de 502 fuentes se vigilaba por diferencia de portada. De 46 cambios reales en 60 días, el Hub no vio 36. Llegaron a alguien: cero. La lección fue leer por número, por fecha o por API, con control de huecos, y no dar por visto un enlace que no se encoló.</p>
+
+  <h3>Las fuentes que no dejan entrar</h3>
+  <p class="sub">México, Costa Rica, Panamá y Argentina tienen portales detrás de bloqueo geográfico, CAPTCHA o anti-bot. En la construcción de México, 39 de 64 fuentes necesitaban un manejo distinto. La regla es no esquivarlo y no reportar como cubierta una fuente que no se leyó. El resolutor prueba una escalera y se detiene en el primer peldaño que trae el texto. Si ninguno funciona, la fuente queda no alcanzada, con el motivo. El acceso desde una IP del país sigue pendiente de infraestructura.</p>
+  <div class="escalera">
+    <div class="peldano"><b>1</b><span>Descarga directa. Un 200 con contenido cuenta; un 200 sin articulado no.</span></div>
+    <div class="peldano"><b>2</b><span>Ajuste de protocolo: TLS, HTTP, cabeceras. Sin fingir un navegador de persona.</span></div>
+    <div class="peldano"><b>3</b><span>Navegador sin interfaz, solo cuando la página se arma con JavaScript.</span></div>
+    <div class="peldano"><b>4</b><span>API oficial, cuando el ente la publica.</span></div>
+    <div class="peldano"><b>5</b><span>Ruta espejo oficial.</span></div>
+    <div class="peldano"><b>6</b><span>IP del país. Depende de un proxy que todavía no está.</span></div>
+    <div class="peldano"><b>7</b><span>Búsqueda acotada al dominio oficial. Si falla, la fuente queda no alcanzada.</span></div>
+  </div>
+
+  <h3>El modelo se agota, y una segunda lectura igual no sirve</h3>
+  <p class="sub">El presupuesto se agotó varias veces. El 6 de octubre hubo una ráfaga de 54 millones de tokens. El 14 y el 15 de octubre el tope diario se pasó (125 % y 159 %). El 23 de octubre las corridas de una sesión dejaron el Gateway sin presupuesto y pararon el Hub. Desde el 23 de noviembre el techo mensual es USD 200 y no se propone subirlo. Aparte, una segunda opinión del árbitro con el mismo modelo devolvió el mismo número en 7 de 7 casos. El consenso, si existe, tiene que ser de otra familia de modelos.</p>
+
+  <h3>Una corrida que no termina deja de vigilar</h3>
+  <p class="sub">El 25 de septiembre el programador se colgó en República Dominicana y la fila quedó «en curso» diecisiete horas. Mientras esa fila sigue abierta, el programador cree que el país ya está corriendo y no lo vuelve a disparar. El 6 de octubre Colombia estuvo horas detenida esperando a un navegador. El 17 de noviembre un OCR sin techo de tiempo volvió a parar el núcleo. El 1 de diciembre la lectura de cada país pasó a un proceso propio, con techo de 90 minutos, para que una caída no se lleve a los demás. La tarjeta de esa tarde (60 normas leídas, cero cambios, una espera de decisión) marcó las cuatro del núcleo como interrumpidas. El aviso decía siempre «la corrida quedó sin cerrar», aunque la fila ya tuviera fin, y el código de salida se guardaba como 1. Ese aviso ya distingue una señal del sistema, un corte por tiempo y una fila que de verdad nadie cerró.</p>
+
+  <h3>Decir que está hecho sin haberlo medido</h3>
+  <p class="sub">En un corte, 11 de 34 agentes no los ejecutaba nadie. El auditor figuraba activo sin existir. «República Dominicana crea tareas reales» era falso: la escritura en Linear no se había ejercido, y la primera consulta real fallaba por complejidad. Desde el 22 de octubre las ocho versiones están en modo propuesta: el análisis se produce y la tarea queda en borrador. Ninguna tarea real se ha creado. El equipo de Compliance que usa la credencial del Hub no es alcanzable: la API no devuelve ese equipo.</p>
+
+  <h3>Sacar el Hub del computador</h3>
+  <p class="sub">La corrida de las 06:00 del 27 de octubre no ocurrió por pérdida de red en el portátil. SQLite con procesos a la vez perdió el 75 % de las escrituras en una medición del sprint 13, y el almacén pasó a PostgreSQL. En Coolify el servicio corre solo. Un despliegue reinicia el contenedor y puede cortar la corrida que va en vuelo. El 1 de diciembre el servicio quedó en marcha con el commit <code>b994ba5</code>.</p>
+
+  <h3>Responder sin inventar</h3>
+  <p class="sub">El Agente de Consulta se mide con preguntas que no se ensayaron al construirlo. Los fallos que se repitieron fueron concretos: declarar no localizada una norma que ya tenía alerta y página; contestar un artículo que la ficha no trae pegando la ficha entera; y publicar en la wiki una frase corta cuando la lectura ya tenía el cambio más largo. Cada corrección va en la causa general, no en la pregunta de ese día. La nota de nueve sobre diez solo la da una prueba real, no una simulación.</p>
+
+  <h3>Dos credenciales quedaron en el historial</h3>
+  <p class="sub">El 16 de septiembre entraron al primer commit un webhook de Chat y la URL de un script con su token. Salieron del árbol y hay una prueba que impide volver a subir un secreto. Siguen legibles en el historial hasta que se roten. El informe no las copia.</p>
+</section>
+
+<section id="hoy">
+  <h2>Dónde está el 1 de diciembre de 2026</h2>
+  <div class="tabla">
+    <table>
+      <thead><tr><th>Pieza</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Detección y lectura de las ocho versiones</td><td>Corre sola en el servidor, con horarios distintos para captar y para leer.</td></tr>
+        <tr><td>Tareas en Linear y páginas en la wiki</td><td>Borrador. Las ocho versiones están en «propone». Pasar a actuar pide una decisión expresa y dos cerrojos más de entorno.</td></tr>
+        <tr><td>Agente de Consulta</td><td>En producción, como servicio aparte. Sigue en mejora de precisión. La prueba la hace quien pregunta, no quien construye.</td></tr>
+        <tr><td>Evacuación</td><td>Una versión a la vez, con 11 criterios medidos por el propio Hub. Orden: Colombia, República Dominicana, España, Panamá, Perú, Argentina, México, Costa Rica.</td></tr>
+        <tr><td>Presupuesto</td><td>USD 200 al mes. Tope diario de 10,5 millones de tokens. El ICA, pedido del CEO, no entra en ese tope.</td></tr>
+        <tr><td>Lo que sigue afuera</td><td>Proxy por país para las fuentes bloqueadas, búsqueda web en el Gateway, y la conversación con Seguridad de la Información por la expiración de accesos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">El código mide, el 1 de diciembre, 378 archivos Python de producto, 135 módulos en la carpeta de agentes y 270 archivos de prueba. Esos números describen el tamaño del árbol. No describen cuántas normas se vigilan bien: eso lo dice cada corrida, y una corrida interrumpida no se cuenta como país al día.</p>
+</section>
+
+<section id="diagramas">
+  <h2>Diagramas</h2>
+  <p class="sub">Son los dibujos oficiales del repositorio, generados desde los archivos Mermaid de <code>04-diagramas/</code>. Los de Figma quedaron en la versión de 22 agentes y no se usan para presentar. La línea continua es lo que está conectado. La línea punteada es una decisión que todavía no está unida.</p>
+
+  <h3>El Hub completo</h3>
+  <p class="pie-dibujo">De las fuentes al repositorio, a la decisión y a las salidas. Linear y la wiki salen marcados como borrador.</p>
+  <figure class="dibujo"><img src="diagramas/el-hub-completo.svg" alt="Diagrama del Hub completo: fuentes, capas de agentes, repositorio y salidas"></figure>
+
+  <h3>Los tres flujos</h3>
+  <p class="pie-dibujo">Ingesta, detección y consulta, dirigidos por el orquestador y apoyados en el mismo repositorio.</p>
+  <figure class="dibujo"><img src="diagramas/los-tres-flujos.svg" alt="Diagrama de los tres flujos del Hub"></figure>
+
+  <h3>Mapa de agentes</h3>
+  <figure class="dibujo"><img src="diagramas/mapa-de-agentes.svg" alt="Mapa de agentes por capa"></figure>
+
+  <h3>Recorrido de una norma</h3>
+  <figure class="dibujo"><img src="diagramas/recorrido-de-una-norma.svg" alt="Recorrido de una norma desde la fuente hasta la salida"></figure>
+
+  <h3>Rutas de una alerta</h3>
+  <figure class="dibujo"><img src="diagramas/rutas-de-una-alerta.svg" alt="Rutas posibles de una alerta"></figure>
+
+  <h3>Puntos de control</h3>
+  <p class="pie-dibujo">El auditor no espera al final. Hay un punto de control en cada traspaso.</p>
+  <figure class="dibujo"><img src="diagramas/puntos-de-control.svg" alt="Puntos de control del auditor continuo"></figure>
+</section>
+
+<section id="fuentes">
+  <h2>De dónde sale este informe</h2>
+  <p class="sub">Todo lo que dice está en el repositorio al commit <code>b994ba5</code> del 1 de diciembre de 2026. No hay cifras de negocio estimadas. Cuando un número es de un día concreto, el texto dice el día.</p>
+  <ul class="limpio">
+    <li><code>ESTADO-ACTUAL.md</code> y <code>CLAUDE.md</code>, el estado y las decisiones.</li>
+    <li><code>05-roadmap/roadmap-mvp-sprints.md</code>, el orden de construcción.</li>
+    <li><code>05-roadmap/hoja-de-ruta-evacuacion-28-10-2026.md</code>, lo que se intentó y no funcionó, con la medida de cada caso.</li>
+    <li><code>04-diagramas/</code> y los SVG que el propio Hub dibuja para su página.</li>
+    <li>El historial de git: 577 commits, primer commit <code>ba9c265</code> el 16 de septiembre de 2026.</li>
+    <li>La programación vigente en <code>config/programacion.yaml</code>: 02:45, 06:00, 13:00 y 17:00, hora de Bogotá.</li>
+  </ul>
+  <p class="nota">Repositorio del Hub: github.com/Alegra-Team/Hub-Regulatorio-Alegra, rama main, privado. Esta página se puede abrir en <a href="https://eduardovalencia-dev.github.io/informe-de-practicas-hub/#diagramas">eduardovalencia-dev.github.io/informe-de-practicas-hub</a>. Los diagramas viajan en la carpeta <code>diagramas/</code> de al lado.</p>
+</section>
+
+<footer>
+  <p>Hub Regulatorio de Alegra · informe de prácticas · 1 de diciembre de 2026 · hecho con el estado del repositorio, no con una proyección.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>
